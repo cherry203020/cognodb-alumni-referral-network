@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ profile.name }} · Campus Connect{% endblock %}
+
+{% block content %}
+<a href="/" class="back-link">&larr; back to network</a>
+
+<section class="panel profile-panel">
+    <h1>{{ profile.name }}</h1>
+    <p class="profile-meta">{{ profile.role }} &middot; batch of {{ profile.batch_year }}</p>
+
+    <div class="profile-section">
+        <h3>Skills</h3>
+        {% if profile.skills and profile.skills[0] %}
+            <div class="chip-row">
+                {% for s in profile.skills %}<span class="chip">{{ s }}</span>{% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-hint">No skills listed yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="profile-section">
+        <h3>Works at</h3>
+        {% if profile.companies and profile.companies[0] %}
+            <div class="chip-row">
+                {% for c in profile.companies %}<span class="chip chip-company">{{ c }}</span>{% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-hint">Currently a student, not employed yet.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

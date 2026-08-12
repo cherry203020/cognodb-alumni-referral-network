@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Connection problem · Campus Connect{% endblock %}
+
+{% block content %}
+<section class="panel error-panel">
+    <h2>Can't reach the database right now</h2>
+    <p class="error-message">{{ message }}</p>
+    <p class="empty-hint">
+        Check that your CognoDB instance is running and your .env file has the
+        correct COGNODB_URI, COGNODB_USER and COGNODB_PASSWORD, then refresh this page.
+    </p>
+</section>
+{% endblock %}

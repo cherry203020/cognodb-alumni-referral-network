@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Connection path · Campus Connect{% endblock %}
+
+{% block content %}
+<a href="/" class="back-link">&larr; back to network</a>
+
+<section class="panel">
+    <h2>How {{ my_name }} connects to {{ other_name }}</h2>
+
+    {% if path %}
+        <div class="path-chain">
+            {% for name in path.path_names %}
+                <span class="path-node">{{ name }}</span>
+                {% if not loop.last %}<span class="path-arrow">&rarr;</span>{% endif %}
+            {% endfor %}
+        </div>
+        <p class="hops-label">{{ path.hops }} connection{{ 's' if path.hops != 1 else '' }} apart</p>
+    {% else %}
+        <div class="empty-state">
+            <p>No connection path found between {{ my_name }} and {{ other_name }}.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

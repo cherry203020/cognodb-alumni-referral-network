@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Campus Connect{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Who can get you in the door?</h1>
+    <p class="hero-sub">
+        Find people in your network — direct or one connection removed —
+        who work where you want to go, and already share a skill with you.
+    </p>
+</section>
+
+<section class="panel">
+    <h2>Find a referral path</h2>
+    <form method="post" action="/referrals" class="form-row">
+        <div class="field">
+            <label for="my_name">You are</label>
+            <select name="my_name" id="my_name" required>
+                <option value="" disabled {% if not searched_name %}selected{% endif %}>Select your name</option>
+                {% for person in people %}
+                    <option value="{{ person.name }}" {% if searched_name == person.name %}selected{% endif %}>
+                        {{ person.name }} ({{ person.role }}, {{ person.batch_year }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="target_company">Target company</label>
+            <select name="target_company" id="target_company" required>
+                <option value="" disabled {% if not searched_company %}selected{% endif %}>Select a company</option>
+                {% for company in companies %}
+                    <option value="{{ company }}" {% if searched_company == company %}selected{% endif %}>{{ company }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn-primary">Find connections</button>
+    </form>
+</section>
+
+{% if results is defined %}
+<section class="panel">
+    <h2>Results for {{ searched_name }} &rarr; {{ searched_company }}</h2>
+
+    {% if results|length == 0 %}
+        <div class="empty-state">
+            <p>No path found within 2 connections who shares a skill with you and works at {{ searched_company }}.</p>
+            <p class="empty-hint">Try a different company, or check back once your network grows.</p>
+        </div>
+    {% else %}
+        <div class="results-grid">
+            {% for r in results %}
+            <div class="result-card">
+                <div class="result-name">
+                    <a href="/profile/{{ r.connection_name }}">{{ r.connection_name }}</a>
+                    <span class="result-role">{{ r.role }}</span>
+                </div>
+                <div class="result-company">works at {{ r.company }}</div>
+                <div class="result-skills">
+                    shared skills:
+                    {% for s in r.shared_skills %}<span class="chip">{{ s }}</span>{% endfor %}
+                </div>
+                <a class="path-link" href="/connection/{{ searched_name }}/{{ r.connection_name }}">see connection path &rarr;</a>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</section>
+{% endif %}
+
+<section class="panel people-panel">
+    <h2>Everyone in the network</h2>
+    <div class="people-grid">
+        {% for person in people %}
+        <a href="/profile/{{ person.name }}" class="person-chip person-{{ person.role }}">
+            {{ person.name }}
+            <span>{{ person.batch_year }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
