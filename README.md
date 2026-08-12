@@ -162,8 +162,21 @@ trace.
 
 ## Screenshots
 
-*(Add screenshots here after running the app locally)*
+**Homepage — the referral finder and full network**
+![Homepage](screenshots/01-homepage.png)
+
+**The core feature: multi-hop referral search**
+Searching "Cherry → EY" finds Nikhil (an alumnus 2 hops away) who works at EY and shares the skill Python — the exact `KNOWS*1..2` traversal described above, running live.
+![Referral results](screenshots/02-referral-results.png)
+
+**Connection path — `shortestPath()` in action**
+![Connection path](screenshots/03-connection-path.png)
+
+**A person's profile — skills and workplace**
+![Profile page](screenshots/04-profile-page.png)
 
 ## Demo
 
-*(Add hosted demo link here after deploying)*
+**Live app:** https://cognodb-alumni-referral-network.onrender.com
+
+Note: this runs on Render's free tier, which spins down after periods of inactivity — the first request after a while may take 30-50 seconds to wake up.
